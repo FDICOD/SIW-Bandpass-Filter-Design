@@ -136,7 +136,7 @@ The notch is very sensitive to CSRR size: going from `csrr_r` = 1.25 to 1.2 mm m
   <em>Surface current: power passes from port to port, with the CSRR visibly excited.</em>
 </p>
 
-The open edge of a half-mode cavity leaks slightly. The plots below show that leakage, not an antenna gain figure. The port source settings and linear/dB scale have not been verified, so no gain number is claimed.
+The open edge of a half-mode cavity leaks slightly. The plots below show that leakage, not an antenna gain figure.
 
 <p><img src="Plots/4_Fields/leakage_gain_3d.png" width="49%"> <img src="Plots/4_Fields/leakage_gain_polar.png" width="49%"></p>
 
