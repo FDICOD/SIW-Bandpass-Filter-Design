@@ -1,0 +1,24 @@
+HMSIW + rotated CSRR X-band filter: design flow
+
+1. Literature survey; hand sketch.
+
+Phase 1: full mode
+2. Full-mode cavity, eigenmode solver, PEC side walls: 11.93 x 10.68 mm -> TE101 9.999 GHz.
+3. Replace walls with via fence; add 50 ohm tapered feeds and wave ports -> 9.849 GHz.
+4. Rescale cavity to 12.16 x 10.93 mm -> about 10.0 GHz.
+5. Sweep taper angle.
+6. Cut substrate outside the via fence and compare with baseline (negligible change).
+
+Phase 2: half mode
+7. Cut along the symmetry plane ; tune half width to 5.577 mm -> 9.929 GHz.
+
+Phase 3: rotated CSRR
+8. Subtract the 45-degree rotated CSRR from the top copper.
+9. Sweep taper width, taper angle and CSRR radius (final half width 6.2 mm).
+
+Fabrication
+10. Export DXF, convert to Gerber, send for fabrication.
+11. (Pending) VNA measurement and comparison.
+
+Solver setup: adaptive at 10 GHz, max delta S 0.02, max 10 passes;
+interpolating sweep 5-15 GHz, 401 points.

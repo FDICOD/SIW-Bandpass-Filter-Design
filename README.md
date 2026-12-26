@@ -2,9 +2,9 @@
 
 A compact half-mode substrate integrated waveguide (HMSIW) bandpass filter, loaded with a 45°-rotated complementary split-ring resonator (CSRR), designed and simulated in Ansys HFSS for X-band (8–12 GHz) radar front ends.
 
-Micro project for BECE305L, Antenna and Microwave Engineering, VIT (Group 15).
+Made as a Micro project for my Antenna and Microwave Engineering course.
 
-**Status:** design and simulation complete; board sent for fabrication; VNA measurement pending. **Every result here is simulated.**
+
 
 ![HFSS 3D model](Plots/1_Geometry/model_3d.png)
 
@@ -22,8 +22,7 @@ Micro project for BECE305L, Antenna and Microwave Engineering, VIT (Group 15).
 | Insertion loss target | < 2 dB |
 | Simulator | Ansys HFSS 2025 R2 (Student), driven modal |
 
-The fabricator stocks RO4350B rather than RO4003C. The model has **not** been re-simulated with it.
-
+The fabricator stocks RO4350B rather than RO4003C.
 ---
 
 ## 2. Design Flow
@@ -34,7 +33,10 @@ A step-by-step version is in [Design_Flow.txt](Design_Flow.txt).
 
 ![Initial sketch](Plots/1_Geometry/hand_sketch.png)
 
-*The starting sketch. Dimensions changed considerably afterwards.*
+<p align="center">
+  <em>The starting sketch. Dimensions changed considerably afterwards.</em>
+</p>
+
 
 ---
 
@@ -48,7 +50,7 @@ Via rules follow Xu and Wu: pitch/diameter < 2 and diameter/width < 1/5.
 | Real via fence and feeds | 12.35 × 11.10 mm | 9.849 GHz |
 | Rescaled | 12.16 × 10.93 mm | ≈ 10.0 GHz |
 
-Real vias are not a continuous wall, so the idealised dimensions needed correcting.
+Real vias are not a continuous wall, so the idealised dimensions needed rather heavy correcting.
 
 ### Does the substrate outside the via fence matter?
 
@@ -57,11 +59,13 @@ Real vias are not a continuous wall, so the idealised dimensions needed correcti
 | S11 dip | −35.18 dB at 10.0 GHz | −39.85 dB at 10.0 GHz |
 | S21 at resonance | −0.252 dB | −0.25 dB |
 
-Very little. The via row confines the field well.
+Very little! The via row confines the field well.
 
 ![Taper angle sweep](Plots/2_Full_Mode/taper_angle_sweep.png)
 
-*Taper angle sweep on the full-mode baseline.*
+<p align="center">
+  <em>Taper angle sweep on the full model baseline.</em>
+</p>
 
 ---
 
@@ -100,7 +104,9 @@ A double-ring CSRR, rotated 45°, is etched into the top copper. In the final de
 
 ![Wt and taper angle sweep](Plots/3_Half_Mode_CSRR/s11_wt_taper_sweep.jpg)
 
-*S11 sweeps over taper width and angle, taken at `csrr_r` = 1.25 mm. The final value is 1.2 mm.*
+<p align="center">
+  <em>S11 sweeps over taper width and angle, taken at `csrr_r` = 1.25 mm. The final value is 1.2 mm.</em>
+</p>
 
 ---
 
@@ -124,7 +130,9 @@ The notch is very sensitive to CSRR size: going from `csrr_r` = 1.25 to 1.2 mm m
 
 ![Surface current](Plots/4_Fields/surface_current.png)
 
-*Surface current: power passes from port to port, with the CSRR visibly excited.*
+<p align="center">
+  <em>Surface current: power passes from port to port, with the CSRR visibly excited.</em>
+</p>
 
 The open edge of a half-mode cavity leaks slightly. The plots below show that leakage, not an antenna gain figure. The port source settings and linear/dB scale have not been verified, so no gain number is claimed.
 
@@ -136,7 +144,8 @@ The open edge of a half-mode cavity leaks slightly. The plots below show that le
 
 ![Gerber view](Plots/5_Fabrication/gerber_view.png)
 
-Single-layer board with a full ground plane; Gerbers sent to the vendor on 17 October 2026. Planned measurement: two-port SOLT calibration on a VNA, 6–14 GHz.
+Single-layer board with a full ground plane. 
+Planned measurement: two-port SOLT calibration on a VNA, 6–14 GHz.
 
 ---
 
