@@ -7,9 +7,8 @@ A compact half-mode substrate integrated waveguide (HMSIW) bandpass filter, load
 ![HFSS 3D model](Plots/1_Geometry/model_3d.png)
 
 <p align="center">
-  <em>The final design, consisting of a row of half mode vias, with one slotted CSRR ring..</em>
+  <em>The final design, consisting of a row of half mode vias, with one slotted CSRR ring.</em>
 </p>
-
 
 ---
 
