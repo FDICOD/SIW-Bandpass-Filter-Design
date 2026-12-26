@@ -176,7 +176,6 @@ Planned measurement: two-port SOLT calibration on a VNA, 6–14 GHz.
 |---|---|
 | `HFSS/` | Ansys project file |
 | `Plots/` | Figures, grouped by design stage |
-| `Report/` | Full project report with literature survey |
 | `References/` | Reading list |
 
 ## Acknowledgment
