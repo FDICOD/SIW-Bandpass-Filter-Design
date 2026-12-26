@@ -1,12 +1,15 @@
 # X-Band Half-Mode SIW Bandpass Filter with a Rotated CSRR
 
-A compact half-mode substrate integrated waveguide (HMSIW) bandpass filter, loaded with a 45°-rotated complementary split-ring resonator (CSRR), designed and simulated in Ansys HFSS for X-band (8–12 GHz) radar front ends.
-
-Made as a Micro project for my Antenna and Microwave Engineering course.
+A compact half-mode substrate integrated waveguide (HMSIW) bandpass filter, loaded with a 45°-rotated complementary split-ring resonator (CSRR), designed and simulated in Ansys HFSS for X-band (8–12 GHz) radar front ends. It was created as part of a Micro project for my Antenna and Microwave Engineering course.
 
 
 
 ![HFSS 3D model](Plots/1_Geometry/model_3d.png)
+
+<p align="center">
+  <em>The final design, consisting of a row of half mode vias, with one slotted CSRR ring..</em>
+</p>
+
 
 ---
 
@@ -27,14 +30,14 @@ The fabricator stocks RO4350B rather than RO4003C.
 
 ## 2. Design Flow
 
-`Full-mode SIW cavity → eigenmode sizing → real via fence and feeds → dielectric-cut check → half-mode cut → rotated CSRR → sweeps → Gerber`
+`Full-mode SIW cavity → Eigenmode Sizing → Real via fence and feeds → Dielectric-cut check → Half-mode cut → Rotated CSRR → Sweeps → Gerber`
 
 A step-by-step version is in [Design_Flow.txt](Design_Flow.txt).
 
 ![Initial sketch](Plots/1_Geometry/hand_sketch.png)
 
 <p align="center">
-  <em>The starting sketch. Dimensions changed considerably afterwards.</em>
+  <em>The starting sketch, based off initial research. Dimensions changed considerably afterwards.</em>
 </p>
 
 
@@ -52,14 +55,14 @@ Via rules follow Xu and Wu: pitch/diameter < 2 and diameter/width < 1/5.
 
 Real vias are not a continuous wall, so the idealised dimensions needed rather heavy correcting.
 
-### Does the substrate outside the via fence matter?
+### Optimization Attempt: Subtracting the substrate outside the via fence
 
 | | Baseline | Dielectric removed outside vias |
 |---|---|---|
 | S11 dip | −35.18 dB at 10.0 GHz | −39.85 dB at 10.0 GHz |
 | S21 at resonance | −0.252 dB | −0.25 dB |
 
-Very little! The via row confines the field well.
+It mattered very little! The via row confined the field well.
 
 ![Taper angle sweep](Plots/2_Full_Mode/taper_angle_sweep.png)
 
@@ -120,7 +123,7 @@ A double-ring CSRR, rotated 45°, is etched into the top copper. In the final de
 | −10 dB S11 band | about 7.9–12.1 GHz (≈ 42 %) |
 | Transmission notch | 12.7 GHz |
 
-Both targets hold across the band: insertion loss under 2 dB, and S11 below −10 dB from 8 to 12 GHz.
+Both targets hold across the band: Insertion Loss (IL) under 2 dB, and S11 below −10 dB from 8 to 12 GHz.
 
 The notch is very sensitive to CSRR size: going from `csrr_r` = 1.25 to 1.2 mm moves it by roughly 0.8–1 GHz, so etching tolerance matters.
 
